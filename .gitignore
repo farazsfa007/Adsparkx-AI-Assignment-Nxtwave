@@ -1,0 +1,38 @@
+# === Secrets & Environment Variables ===
+.env
+.env.local
+.env.*
+env/
+ENV/
+
+# === Virtual Environments ===
+venv/
+.venv/
+env/
+virtualenv/
+Bin/
+Lib/
+Include/
+
+# === Local Vector Database Cache (ChromaDB) ===
+chroma_db/
+.chroma/
+
+# === Python Cache & Operational Files ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.elc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# === OS & IDE Specific Files ===
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+Thumbs.db
+.DS_Store
