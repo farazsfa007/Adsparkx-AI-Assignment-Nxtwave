@@ -1,4 +1,3 @@
-```markdown
 # 🤖 Persona-Adaptive Customer Support Agent
 
 [cite_start]An intelligent, enterprise-grade customer support agent built with Python, Streamlit, and the Google GenAI SDK[cite: 10, 149, 170]. [cite_start]The system automatically classifies incoming customer inquiries into distinct communication archetypes, retrieves authoritative context from a local vector knowledge base (RAG), adapts its vocabulary and response tone to match the customer's persona, and automatically flags sensitive issues for human-in-the-loop escalation[cite: 13, 16, 22, 24].
