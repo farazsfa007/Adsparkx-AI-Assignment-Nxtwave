@@ -91,31 +91,25 @@ class LocalRAGPipeline:
 
     def retrieve_context(self, query: str, top_k: int = 3) -> list:
         query_vector = self.get_embedding(query)
-
-        if not query_vector:
-            return []
-
-        results = self.collection.query(
-            query_embeddings=[query_vector],
-            n_results=top_k
-        )
-
+        results = self.collection.query(query_embeddings=[query_vector], n_results=top_k)
+        
         retrieved_items = []
-
-        documents = results.get("documents", [[]])[0]
-        metadatas = results.get("metadatas", [[]])[0]
-        distances = results.get("distances", [[]])[0]
-
-        for i, document in enumerate(documents):
-            item = {
-                "text": document,
-                "source": metadatas[i]["source"],
-                "chunk_index": metadatas[i]["chunk_index"]
-            }
-
-            if i < len(distances):
-                item["distance"] = round(distances[i], 3)
-
-            retrieved_items.append(item)
-
+        if results and results['documents'] and results['documents'][0]:
+            for i in range(len(results['documents'][0])):
+                # Check if Chroma returned distances safely
+                distances = results.get('distances')
+                raw_distance = distances[0][i] if (distances and len(distances[0]) > i) else 1.0
+                
+                # Convert Chroma distance metrics to a simulated similarity score
+                sim_score = 1.0 - raw_distance
+                
+                # Extract metadata safely
+                metadatas = results.get('metadatas')
+                source_file = metadatas[0][i].get('source', 'Unknown Document') if metadatas else 'Unknown Document'
+                
+                retrieved_items.append({
+                    "text": results['documents'][0][i],
+                    "source": source_file,
+                    "score": round(sim_score, 3)  # <-- CRITICAL: This dictates the key app.py reads
+                })
         return retrieved_items

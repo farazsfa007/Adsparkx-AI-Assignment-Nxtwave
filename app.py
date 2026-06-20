@@ -41,7 +41,12 @@ if user_query:
             
             st.write("### 🗂️ Grounded Context Chunks Found")
             for chunk in context_chunks:
-                st.info(f"**Source:** {chunk['source']} (Match Confidence: {chunk['score']})\n\n{chunk['text']}")
+                # Use .get() with fallback defaults to prevent KeyError tracebacks
+                source_name = chunk.get("source", "Unknown Document")
+                match_score = chunk.get("score", 0.0)
+                chunk_text = chunk.get("text", "")
+                
+                st.info(f"**Source:** {source_name} (Match Confidence: {match_score})\n\n{chunk_text}")
                 
         with col2:
             st.subheader("💬 Generated Interactive Layer Output")
